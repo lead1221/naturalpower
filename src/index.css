@@ -1,0 +1,107 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ═══════════════════════════════════════════════════════════
+   Natural Power by Lau — estilos de marca
+   Paleta (tailwind.config.js): bone, sand, jungle, moss, carbon, gold, deep
+   Tipografía: Barlow Condensed (títulos, etiquetas, botones) + Outfit (texto)
+   ═══════════════════════════════════════════════════════════ */
+
+html { scroll-behavior: smooth; scroll-padding-top: 5rem; }
+body { font-family: "Outfit", system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+::selection { background: #c5a059; color: #141414; }
+
+/* ---------- Tipografía ---------- */
+.display { font-family: "Barlow Condensed", sans-serif; text-transform: uppercase; letter-spacing: .08em; line-height: .95; }
+.tag     { font-family: "Barlow Condensed", sans-serif; text-transform: uppercase; letter-spacing: .28em; font-size: .78rem; font-weight: 600; }
+.font-body { font-family: "Outfit", system-ui, sans-serif; }
+.eyebrow { display: inline-flex; align-items: center; gap: .75rem; color: #c5a059; }
+.eyebrow::before { content: ""; width: 2rem; height: 1px; background: currentColor; }
+
+/* ---------- Grano sutil ---------- */
+.grain { position: relative; }
+.grain::before {
+  content: ""; position: absolute; inset: 0; pointer-events: none; opacity: .06;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* ---------- Patrón geométrico ancestral ---------- */
+.pattern-line {
+  height: 14px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='14' fill='none' stroke='%23C5A059' stroke-width='1'%3E%3Cpath d='M0 7 L7 0 L14 7 L21 14 L28 7'/%3E%3Cpath d='M7 7 L14 3 L21 7 L14 11 Z' opacity='.7'/%3E%3C/svg%3E");
+  background-repeat: repeat-x; opacity: .45;
+}
+
+/* ---------- Botones ---------- */
+.btn { position: relative; overflow: hidden; display: inline-flex; align-items: center; justify-content: center; gap: .6rem;
+  font-family: "Barlow Condensed", sans-serif; text-transform: uppercase; letter-spacing: .18em; font-weight: 600;
+  border-radius: 999px; padding: 1rem 1.8rem; transition: transform .35s cubic-bezier(.2,.8,.2,1), box-shadow .35s, background .35s, color .35s, border-color .35s; }
+.btn::after { content: ""; position: absolute; top: 0; left: -120%; width: 60%; height: 100%;
+  background: linear-gradient(100deg, transparent, rgba(255,255,255,.5), transparent); transform: skewX(-20deg); transition: left .8s ease; }
+.btn:hover::after { left: 140%; }
+.btn:hover { transform: translateY(-2px); }
+.btn-gold { background: #c5a059; color: #141414; }
+.btn-gold:hover { box-shadow: 0 14px 40px -12px rgba(197,160,89,.75); }
+.btn-line { border: 1px solid currentColor; }
+@media (max-width: 639px) { .btn-sm-mobile { padding: .875rem 1.25rem; font-size: .875rem; } }
+
+/* ---------- Tarjetas con hover ---------- */
+.lift { transition: translate .5s cubic-bezier(.2,.8,.2,1), border-color .5s, box-shadow .5s; }
+.lift:hover { translate: 0 -6px; }
+
+/* ---------- Siluetas geométricas (sólo visuales, nunca se nombran) ---------- */
+.totem { position: absolute; pointer-events: none; color: #c5a059; opacity: .16; transition: opacity .8s ease, transform 1.2s cubic-bezier(.2,.8,.2,1); }
+.totem use { fill: none; stroke: currentColor; stroke-width: 1.1; stroke-linejoin: round; stroke-linecap: round; stroke-dasharray: 1; stroke-dashoffset: 0; }
+.totem-host:hover .totem { opacity: .45; transform: scale(1.04); }
+.totem-host:hover .totem use { animation: draw 2.2s cubic-bezier(.6,0,.2,1) forwards; }
+.totem.deep { color: #2c4c54; }
+.totem.static { position: relative; }
+@keyframes draw { 0% { stroke-dashoffset: 1; } 100% { stroke-dashoffset: 0; } }
+.breathe { animation: breathe 9s ease-in-out infinite; }
+@keyframes breathe { 0%,100% { opacity: .08; transform: scale(1); } 50% { opacity: .16; transform: scale(1.025); } }
+
+/* ---------- Movimiento ---------- */
+.halo { animation: halo 7s ease-in-out infinite; }
+@keyframes halo { 0%,100% { transform: scale(1); opacity: .55; } 50% { transform: scale(1.08); opacity: .9; } }
+.spin-slow { animation: spin-slow 40s linear infinite; }
+@keyframes spin-slow { to { transform: rotate(360deg); } }
+.float { animation: float 7s ease-in-out infinite; }
+@keyframes float { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
+.wave { animation: wave 14s linear infinite; }
+.wave.slow { animation-duration: 22s; animation-direction: reverse; }
+@keyframes wave { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+
+/* ---------- Fotos ---------- */
+.photo-warm { filter: saturate(.92) sepia(.08) brightness(1.06) contrast(1.02); }
+.zoom img { transition: transform 1.6s cubic-bezier(.2,.8,.2,1); }
+.zoom:hover img { transform: scale(1.04); }
+
+/* Marcador de foto pendiente */
+.ph { display: flex; align-items: flex-start; padding: 1rem;
+  background:
+    radial-gradient(120% 80% at 20% 0%, rgba(197,160,89,.22), transparent 60%),
+    radial-gradient(100% 80% at 100% 100%, rgba(44,76,84,.85), transparent 60%),
+    repeating-linear-gradient(135deg, rgba(197,160,89,.08) 0 1px, transparent 1px 14px), #22342c; }
+.ph-label { position: relative; z-index: 5; font-family: "Barlow Condensed", sans-serif; text-transform: uppercase; letter-spacing: .16em; font-size: .72rem; line-height: 1.3;
+  color: #f7f5f0; border-radius: 1rem; padding: .45rem .8rem; background: rgba(20,20,20,.7); backdrop-filter: blur(6px); max-width: 85%; }
+.ph-label b { color: #c5a059; font-weight: 600; }
+
+/* ---------- Aparición suave al hacer scroll (Reveal.jsx) ---------- */
+.reveal {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity 1s cubic-bezier(0.22, 1, 0.36, 1), transform 1s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.reveal.is-visible { opacity: 1; transform: none; }
+
+/* ---------- Nav ---------- */
+.link-u { position: relative; }
+.link-u::after { content: ""; position: absolute; left: 0; bottom: -4px; width: 100%; height: 1px; background: #c5a059; transform: scaleX(0); transform-origin: right; transition: transform .4s ease; }
+.link-u:hover::after { transform: scaleX(1); transform-origin: left; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+  .reveal { opacity: 1; transform: none; }
+}
