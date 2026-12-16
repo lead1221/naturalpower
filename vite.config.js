@@ -64,10 +64,13 @@ function seguimientoPrivado(env) {
   }
 }
 
-export default defineConfig(({ mode }) => {
+export default defineConfig(({ command, mode }) => {
   // Sin prefijo VITE_: estas variables nunca llegan al navegador
   const env = loadEnv(mode, process.cwd(), '')
   return {
+    // GitHub Pages sirve la página en https://lead1221.github.io/naturalpower/
+    // En local (npm run dev) sigue en http://localhost:5173/
+    base: command === 'build' ? '/naturalpower/' : '/',
     plugins: [react(), seguimientoPrivado(env)],
   }
 })

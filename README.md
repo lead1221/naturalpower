@@ -75,10 +75,19 @@ Con `npm run dev` corriendo, el generador de planes de seguimiento está en **ht
 
 ## 5. Publicar
 
+La página se publica sola en **https://lead1221.github.io/naturalpower/** con GitHub Pages.
+Cada `git push` a la rama `main` la vuelve a compilar y publicar (en 1–2 minutos; el avance se ve en la pestaña **Actions** del repo).
+
 ```bash
-npm run build
+git add -A
+git commit -m "Describe tu cambio"
+git push
 ```
 
-Sube la carpeta `dist/` a Netlify (arrastrar y soltar en app.netlify.com/drop), Vercel o GitHub Pages.
+- Configuración (una sola vez): en GitHub, **Settings → Pages → Source: "GitHub Actions"**.
+- El flujo está en `.github/workflows/deploy.yml`.
+- Para probar la versión publicada en tu computador: `npm run build` y `npm run preview`, y abre http://localhost:4173/naturalpower/
+- Si cambias el nombre del repositorio, cambia también `base` en `vite.config.js`.
+- Fotos nuevas en `src/config.js`: usa `` `${import.meta.env.BASE_URL}images/tu-foto.jpg` `` en vez de `'/images/tu-foto.jpg'`, para que funcionen en GitHub Pages.
 
 Las fotos de referencia vienen de [Unsplash](https://unsplash.com/license) (uso libre). Aun así, lo ideal es reemplazarlas por fotos tuyas antes de publicar.

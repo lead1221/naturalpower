@@ -35,17 +35,17 @@ export const TIKTOK_URL = ''
 // ─────────────────────────────────────────────────────────────
 export const PHOTOS = {
   hero: {
-    src: '/images/lau-historia.jpg', // DSC_0018, sonriendo (foto en arco)
+    src: `${import.meta.env.BASE_URL}images/lau-historia.jpg`, // DSC_0018, sonriendo (foto en arco)
     alt: 'Lau sonriendo en el gimnasio',
     position: '50% 18%',
   },
   heroSecondary: {
-    src: '/images/cierre.jpg', // DSC_0026 (foto pequeña flotante)
+    src: `${import.meta.env.BASE_URL}images/cierre.jpg`, // DSC_0026 (foto pequeña flotante)
     alt: 'Lau mirando a cámara junto a la máquina de poleas',
     position: '50% 14%',
   },
   about: {
-    src: '/images/fuerza.jpg', // DSC_0017, entrenando con cuerda
+    src: `${import.meta.env.BASE_URL}images/fuerza.jpg`, // DSC_0017, entrenando con cuerda
     alt: 'Lau entrenando con cuerda en polea y sonriendo',
     position: '50% 22%',
   },
@@ -55,7 +55,7 @@ export const PHOTOS = {
     guide: 'Tú en el agua',
   },
   pillarStrength: {
-    src: '/images/hero.jpg', // DSC_0021
+    src: `${import.meta.env.BASE_URL}images/hero.jpg`, // DSC_0021
     alt: 'Lau en el gimnasio, lista para entrenar',
     position: '60% 25%',
   },
